@@ -260,6 +260,7 @@ document.querySelectorAll("[data-system-tabs]").forEach((group) => {
   const panels = [...scope.querySelectorAll("[data-panel-content]")];
 
   function activate(target, focusPanel = false) {
+    closeAllRosterDetails();
     buttons.forEach((button) => {
       const active = button.dataset.panel === target;
       button.classList.toggle("is-active", active);
@@ -317,6 +318,16 @@ const rosterPanels = [...document.querySelectorAll("[data-roster]")].map((panel)
   const backButton = detail.querySelector(".roster-detail-close");
   let openCard = null;
   let returnBefore = null;
+  let returnScroll = 0;
+
+  function revealProfile() {
+    const headerBottom = header.getBoundingClientRect().bottom + 16;
+    const top = panel.getBoundingClientRect().top;
+    const visibleHeight = Math.min(panel.offsetHeight, window.innerHeight - headerBottom);
+    if (top < headerBottom || top + visibleHeight > window.innerHeight) {
+      window.scrollTo({ top: window.scrollY + top - headerBottom, behavior: "instant" });
+    }
+  }
 
   // Move the card between grid and detail, then play it back from where it
   // used to be so it appears to travel rather than jump.
@@ -370,8 +381,9 @@ const rosterPanels = [...document.querySelectorAll("[data-roster]")].map((panel)
       grid.insertBefore(card, returnBefore);
       detail.hidden = true;
       grid.hidden = false;
+      card.classList.remove("is-open");
+      if (moveFocus) window.scrollTo({ top: returnScroll, behavior: "instant" });
     });
-    card.classList.remove("is-open");
     card.querySelector(".roster-card-toggle").setAttribute("aria-expanded", "false");
     education.replaceChildren();
     activity.replaceChildren();
@@ -385,6 +397,7 @@ const rosterPanels = [...document.querySelectorAll("[data-roster]")].map((panel)
     }
     close(false);
     returnBefore = card.nextElementSibling;
+    returnScroll = window.scrollY;
 
     const major = card.querySelector(".roster-major");
     education.replaceChildren();
@@ -411,6 +424,8 @@ const rosterPanels = [...document.querySelectorAll("[data-roster]")].map((panel)
       slot.replaceChildren(card);
       grid.hidden = true;
       detail.hidden = false;
+      // The grid may have started above the viewport when a lower row was clicked.
+      revealProfile();
     });
 
     // Blocks first, then the lines inside them, each a beat later.
@@ -432,16 +447,12 @@ const rosterPanels = [...document.querySelectorAll("[data-roster]")].map((panel)
   return { close };
 }).filter(Boolean);
 
-function closeAllRosterDetails() {
-  rosterPanels.forEach((panel) => panel.close(false));
+function closeAllRosterDetails(moveFocus = false) {
+  rosterPanels.forEach((panel) => panel.close(moveFocus));
 }
 
-// Switching team, or pressing Escape, returns to the grid.
-document.querySelectorAll(".team-tab").forEach((tab) => {
-  tab.addEventListener("click", closeAllRosterDetails);
-});
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeAllRosterDetails();
+  if (event.key === "Escape") closeAllRosterDetails(true);
 });
 
 window.addEventListener("pageshow", () => body.classList.add("page-ready"));

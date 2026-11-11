@@ -22,15 +22,14 @@
 
 ```
 kim-minkyu.jpg        김민규      Manager / PM
-you-minwoo.jpg        유민우      Manager / PM
+you-minwoo.jpg        유민우      Manager / Deputy PM
 kim-minwoo.jpg        김민우      Engineering / Lead
-kang-kyungwoon-teamwear.png    강경운      Engineering / Chassis
-lee-gyuwon.jpg        이규원      Engineering / Aerodynamics
-lee-jaejun.jpg        이재준      Engineering / Aerodynamics
-yun-jonghwan.jpg      윤종환      Engineering / Vehicle Dynamics
-kim-dooeun.jpg        김두은      Engineering / Vehicle Dynamics
 kim-injae.jpg         김인재      Engineering / Powertrain
-cho-yongwoo.jpg       조용우      Engineering / Powertrain
+kang-kyungwoon-teamwear.png    강경운      Engineering / Vehicle Dynamics
+cho-yongwoo.jpg       조용우      Engineering / Vehicle Dynamics
+lee-gyuwon.jpg        이규원      Engineering / Aerodynamics
+kim-dooeun.jpg        김두은      Engineering / Aerodynamics
+lee-jaejun.jpg        이재준      Engineering / Aerodynamics
 oh-songwoo.jpg        오송우      Business / Lead
 ```
 
